@@ -2,17 +2,17 @@ import base64
 import json
 import requests
 
-# 1) Read local image and convert to base64
-with open("test_passport.jpg", "rb") as f:
+with open("passport_sample.jpg", "rb") as f:
     passport_b64 = base64.b64encode(f.read()).decode("utf-8")
 
-# 2) Build request body
+with open("boarding_pass_sample.png", "rb") as f:
+    boarding_b64 = base64.b64encode(f.read()).decode("utf-8")
+
 payload = {
-    "passportImageBase64": passport_b64,
-    "boardingPassName": "ASANOV USON"
+    "passportBase64": passport_b64,
+    "boardingPassBase64": boarding_b64
 }
 
-# 3) Call your local Azure Function
 url = "http://localhost:7071/api/verifyNameMatch"
 
 response = requests.post(
@@ -22,5 +22,5 @@ response = requests.post(
 )
 
 print("Status code:", response.status_code)
-print("Response text:")
 print(response.text)
+print(json.dumps(response.json(), indent=2))
